@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Charles Wesley Academy Foundation</title>
+
+    <link rel="icon"
+        href="https://media.licdn.com/dms/image/v2/C4D0BAQH3bs638leYPw/company-logo_200_200/company-logo_200_200/0/1671347489689?e=2147483647&v=beta&t=O9Epb1MpaNH6Lo0qRn7SIepbhNs8rtRnGVfoX4wjLFA">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            position: relative;
+
+            background: linear-gradient(135deg,
+                    #0f172a 0%,
+                    #312e81 25%,
+                    #4c1d95 50%,
+                    #4338ca 75%,
+                    #2563eb 100%);
+
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+
+        /* Animated Background Glow */
+
+        body::before {
+            content: "";
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: rgba(147, 51, 234, .18);
+            top: -250px;
+            left: -180px;
+            filter: blur(80px);
+            pointer-events: none;
+        }
+
+        body::after {
+            content: "";
+            position: absolute;
+            width: 550px;
+            height: 550px;
+            border-radius: 50%;
+            background: rgba(37, 99, 235, .18);
+            bottom: -220px;
+            right: -150px;
+            filter: blur(80px);
+            pointer-events: none;
+        }
+
+        /* Container */
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            margin: auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Glass Card */
+
+        .glass-card {
+            width: 100%;
+
+            background: rgba(255, 255, 255, .08);
+
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+
+            border: 1px solid rgba(255, 255, 255, .15);
+
+            border-radius: 32px;
+
+            padding: clamp(24px, 1vw, 60px);
+
+            text-align: center;
+
+            box-shadow:
+                0 30px 60px rgba(0, 0, 0, .35),
+                inset 0 1px 1px rgba(255, 255, 255, .15);
+        }
+
+        /* Logo */
+
+        .logo {
+            display: block;
+            margin: 0 auto 25px;
+
+            width: clamp(90px, 18vw, 150px);
+            height: clamp(90px, 18vw, 150px);
+
+            object-fit: cover;
+
+            border-radius: 50%;
+
+            background: #ffffff;
+
+            padding: 8px;
+
+            border: 4px solid rgba(255, 255, 255, .15);
+
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, .35);
+        }
+
+        /* Badge */
+
+        .badge {
+            display: inline-block;
+
+            padding: 10px 22px;
+
+            border-radius: 999px;
+
+            background: rgba(255, 255, 255, .08);
+
+            color: #fff;
+
+            font-size: .85rem;
+
+            letter-spacing: 1px;
+
+            text-transform: uppercase;
+
+            margin-bottom: 20px;
+        }
+
+        /* Heading */
+
+        h1 {
+            color: white;
+
+            font-size: clamp(2rem, 6vw, 3.5rem);
+
+            font-weight: 800;
+
+            line-height: 1.1;
+
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            color: #bfdbfe;
+        }
+
+        /* Description */
+
+        .subtitle {
+            width: 100%;
+            max-width: 720px;
+
+            margin: auto;
+
+            color: rgba(255, 255, 255, .9);
+
+            line-height: 1.8;
+
+            font-size: clamp(.95rem, 2vw, 1.1rem);
+
+            margin-bottom: 35px;
+        }
+
+        /* Features */
+
+        .features {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+
+            margin-bottom: 35px;
+        }
+
+        .feature {
+            padding: 12px 18px;
+
+            border-radius: 50px;
+
+            background: rgba(255, 255, 255, .08);
+
+            border: 1px solid rgba(255, 255, 255, .1);
+
+            color: white;
+
+            font-size: .9rem;
+
+            white-space: nowrap;
+        }
+
+        /* Button */
+
+        .portal-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            min-height: 56px;
+
+            text-decoration: none;
+
+            color: white;
+
+            font-size: 1rem;
+
+            font-weight: 700;
+
+            padding: 16px 32px;
+
+            border-radius: 60px;
+
+
+            background: linear-gradient(135deg,
+                    #ff6b00,
+                    #ff8c00,
+                    #ffb703);
+
+            box-shadow:
+                0 15px 35px rgba(255, 140, 0, .35);
+
+            transition: .35s ease;
+        }
+
+        .portal-btn:hover {
+            transform: translateY(-4px);
+
+            box-shadow:
+                0 20px 45px rgba(255, 140, 0, .5);
+        }
+
+        .portal-btn:active {
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+
+        .footer {
+            margin-top: 35px;
+
+            color: rgba(255, 255, 255, .65);
+
+            font-size: .9rem;
+        }
+
+        /* Responsive Layout */
+
+        @media (max-width:600px) {
+
+            body {
+                padding: 12px;
+            }
+
+            .glass-card {
+                border-radius: 24px;
+                margin-bottom: 60px;
+            }
+
+            .badge {
+                font-size: .75rem;
+                padding: 8px 18px;
+            }
+
+            .features {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .feature {
+                width: 100%;
+                max-width: 280px;
+            }
+
+            .portal-btn {
+                width: 100%;
+                max-width: 450px;
+            }
+
+            .footer {
+                font-size: .8rem;
+                margin-bottom: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="glass-card">
+
+            <img src="https://media.licdn.com/dms/image/v2/C4D0BAQH3bs638leYPw/company-logo_200_200/company-logo_200_200/0/1671347489689?e=2147483647&v=beta&t=O9Epb1MpaNH6Lo0qRn7SIepbhNs8rtRnGVfoX4wjLFA"
+                alt="Charles Wesley Academy Foundation" class="logo">
+
+            <div class="badge">
+                Official School Portal
+            </div>
+
+            <h1>
+                CHARLES WESLEY
+                <span class="highlight">ACADEMY FOUNDATION</span>
+            </h1>
+
+            <p class="subtitle">
+                Education Matters: Learning To Serve
+            </p>
+
+            <div class="features">
+                <div class="feature">🎓 Student Records</div>
+                <div class="feature">📊 Results & Reports</div>
+                <a href="https://script.google.com/macros/s/AKfycbxY2V-zRRxccxXNSm0lMWDBWBjlYcsGgx0OtE5Lu1gZ1yOtY7Ig0yZIlkxSuf1hvUcg/exec"
+                    class="portal-btn">
+                    Go To Portal →
+                </a>
+
+            </div>
+
+
+            <div class="footer">
+                ©KSADOKO 2026
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
+```
